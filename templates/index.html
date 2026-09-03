@@ -1,67 +1,25 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A simple Flask homepage for Fantasy Football Manager.">
-    <title>Fantasy Football Manager</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="Fantasy Football Manager home">
-        Fantasy Football Manager
-      </a>
-      <nav aria-label="Main navigation">
-        <a class="active" href="#">Home</a>
-        <a href="#" title="Available in a future stage">My Roster</a>
-        <a href="#" title="Available in a future stage">Players</a>
-        <a href="#" title="Available in a future stage">Reports</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="hero-copy">
-          <span class="status" aria-label="Application status: running">
-            <span class="status-dot" aria-hidden="true"></span>
-            Flask app is running
-          </span>
-          <p class="eyebrow">CS 348 · Stage 1</p>
-          <h1>Fantasy Football Manager</h1>
-          <p class="description">Build your fantasy roster and analyze player performance.</p>
-          <div class="actions">
-            <button type="button" disabled>View My Roster</button>
-            <span>Roster tools are planned for Stage 2</span>
-          </div>
-        </div>
-
-        <div class="field" aria-label="Illustration of a football field">
-          <div class="end-zone">FANTASY</div>
-          <div class="yard-lines" aria-hidden="true">
-            <span>10</span><span>20</span><span>30</span><span>40</span><span>50</span>
-          </div>
-          <div class="football" aria-hidden="true"><span class="laces"></span></div>
-          <div class="end-zone right">FOOTBALL</div>
-        </div>
-      </section>
-
-      <section class="feature-grid" aria-label="Planned features">
-        <article>
-          <h2>Manage Players</h2>
-          <p>Add, edit, and remove players from a fantasy roster.</p>
-        </article>
-        <article>
-          <h2>Build a Roster</h2>
-          <p>Organize players by position and NFL team.</p>
-        </article>
-        <article>
-          <h2>View Reports</h2>
-          <p>Filter weekly stats and compare player performance.</p>
-        </article>
-      </section>
-    </main>
-
-    <footer>Stage 1 demo · Built with Python and Flask</footer>
-  </body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Your season starts here</p>
+      <h1>Fantasy Football Manager</h1>
+      <p class="description">Build your fantasy roster and analyze player performance.</p>
+      <div class="actions">
+        <a class="button" href="{{ url_for('roster') }}">View My Roster</a>
+        <a class="text-link" href="{{ url_for('players') }}">Browse players →</a>
+      </div>
+    </div>
+    <div class="field" aria-label="Illustration of a football field">
+      <div class="end-zone">FANTASY</div>
+      <div class="yard-lines" aria-hidden="true"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+      <div class="football" aria-hidden="true"><span class="laces"></span></div>
+      <div class="end-zone right">FOOTBALL</div>
+    </div>
+  </section>
+  <section class="feature-grid" aria-label="Fantasy manager features">
+    <a class="feature-card" href="{{ url_for('players') }}"><h2>Manage Players</h2><p>Explore available players and compare weekly projections.</p></a>
+    <a class="feature-card" href="{{ url_for('roster') }}"><h2>Build a Roster</h2><p>Organize your starters by position and NFL team.</p></a>
+    <a class="feature-card" href="{{ url_for('reports') }}"><h2>View Reports</h2><p>Review weekly results and your top performers.</p></a>
+  </section>
+{% endblock %}

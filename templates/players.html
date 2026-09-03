@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Players · Fantasy Football Manager{% endblock %}
+{% block content %}
+  <section class="page-heading"><p class="eyebrow">Player directory</p><h1>Players</h1><p class="description">Compare available players before setting your lineup.</p></section>
+  <section class="player-grid">{% for player in players %}<article class="player-card"><div class="player-avatar">{{ player.position }}</div><div><p class="player-team">{{ player.team }} · {{ player.position }}</p><h2>{{ player.name }}</h2></div><div class="projection"><strong>{{ player.projection }}</strong><span>projected pts</span></div></article>{% endfor %}</section>
+{% endblock %}

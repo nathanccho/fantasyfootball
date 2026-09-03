@@ -1,6 +1,6 @@
 # Fantasy Football Manager
 
-A beginner-friendly Stage 1 Flask application. The homepage demonstrates that Python and Flask are installed and running correctly.
+A beginner-friendly Flask application with pages for the homepage, roster, players, and weekly reports.
 
 ## Requirements
 
@@ -60,13 +60,9 @@ CS348 Project/
 
 Flask looks for HTML files in `templates` and serves CSS from `static`. When a visitor opens `/`, the route in `app.py` renders `index.html`.
 
-## Stage 1 scope
-
-This version intentionally does not include a database, player management, roster CRUD operations, authentication, or reports. Later stages can add players, NFL teams, fantasy rosters, roster assignments, weekly statistics, and report filters for team, position, and week.
-
 ## Suggested 1–2 minute demo
 
-1. Briefly show `app.py`, `templates/index.html`, and `static/style.css`.
+1. Briefly show `app.py`, the files in `templates`, and `static/style.css`.
 2. Activate the virtual environment and run `flask --app app run --debug`.
-3. Open <http://127.0.0.1:5000> and point out the title, football-field graphic, navigation placeholders, and green Flask status message.
-4. Mention that database features will be implemented in a later stage.
+3. Open <http://127.0.0.1:5000> and point out the homepage and football-field graphic.
+4. Use the navigation to demonstrate the My Roster, Players, and Reports pages.

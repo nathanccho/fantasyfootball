@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Reports · Fantasy Football Manager{% endblock %}
+{% block content %}
+  <section class="page-heading report-heading"><div><p class="eyebrow">Performance center</p><h1>Weekly Report</h1><p class="description">See which players delivered the most fantasy points.</p></div><div class="week-badge"><span>Current report</span><strong>Week 1</strong></div></section>
+  <section class="report-grid"><article class="stat-card"><span>Total points</span><strong>96.8</strong><small>Team total</small></article><article class="stat-card"><span>Top scorer</span><strong>28.4</strong><small>Lamar Jackson</small></article><article class="stat-card"><span>Average</span><strong>19.4</strong><small>Points per player</small></article></section>
+  <section class="data-card"><div class="card-heading"><h2>Top performers</h2><span>Fantasy points</span></div><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player</th><th>Position</th><th>Points</th></tr></thead><tbody>{% for player in leaders %}<tr><td>#{{ player.rank }}</td><td><strong>{{ player.name }}</strong></td><td><span class="position">{{ player.position }}</span></td><td><strong>{{ player.points }}</strong></td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

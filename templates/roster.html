@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My Roster · Fantasy Football Manager{% endblock %}
+{% block content %}
+  <section class="page-heading"><p class="eyebrow">Team overview</p><h1>My Roster</h1><p class="description">Your current starting lineup for this week.</p></section>
+  <section class="data-card">
+    <div class="card-heading"><h2>Starting lineup</h2><span>{{ players|length }} players</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Player</th><th>Position</th><th>NFL Team</th><th>Status</th></tr></thead><tbody>{% for player in players %}<tr><td><strong>{{ player.name }}</strong></td><td><span class="position">{{ player.position }}</span></td><td>{{ player.team }}</td><td><span class="starter">{{ player.status }}</span></td></tr>{% endfor %}</tbody></table></div>
+  </section>
+{% endblock %}

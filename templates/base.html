@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage a fantasy football roster and review player performance.">
+    <title>{% block title %}Fantasy Football Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{{ url_for('home') }}">Fantasy Football Manager</a>
+      <nav aria-label="Main navigation">
+        <a {% if active_page == 'home' %}class="active" aria-current="page"{% endif %} href="{{ url_for('home') }}">Home</a>
+        <a {% if active_page == 'roster' %}class="active" aria-current="page"{% endif %} href="{{ url_for('roster') }}">My Roster</a>
+        <a {% if active_page == 'players' %}class="active" aria-current="page"{% endif %} href="{{ url_for('players') }}">Players</a>
+        <a {% if active_page == 'reports' %}class="active" aria-current="page"{% endif %} href="{{ url_for('reports') }}">Reports</a>
+      </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>Fantasy Football Manager</footer>
+  </body>
+</html>
